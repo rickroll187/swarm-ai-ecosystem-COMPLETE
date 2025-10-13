@@ -1,0 +1,256 @@
+{
+  "creative": {
+    "arthive": {
+      "path": "projects\\creative\\arthive"
+    },
+    "content_safety": {
+      "path": "projects\\creative\\content_safety"
+    },
+    "game_narrative": {
+      "path": "projects\\creative\\game_narrative"
+    },
+    "influencer_analytics": {
+      "path": "projects\\creative\\influencer_analytics"
+    },
+    "lore_keeper": {
+      "path": "projects\\creative\\lore_keeper"
+    },
+    "media_integrity": {
+      "path": "projects\\creative\\media_integrity"
+    },
+    "music_composer": {
+      "path": "projects\\creative\\music_composer"
+    },
+    "storyweaver": {
+      "path": "projects\\creative\\storyweaver"
+    },
+    "virtual_actor": {
+      "path": "projects\\creative\\virtual_actor"
+    },
+    "world_builder": {
+      "path": "projects\\creative\\world_builder"
+    }
+  },
+  "education_ethics": {
+    "accessibility_agent": {
+      "path": "projects\\education_ethics\\accessibility_agent"
+    },
+    "ai_mentor": {
+      "path": "projects\\education_ethics\\ai_mentor"
+    },
+    "bias_auditor": {
+      "path": "projects\\education_ethics\\bias_auditor"
+    },
+    "civic_simulator": {
+      "path": "projects\\education_ethics\\civic_simulator"
+    },
+    "digital_shield_academy": {
+      "path": "projects\\education_ethics\\digital_shield_academy"
+    },
+    "explainable_ai": {
+      "path": "projects\\education_ethics\\explainable_ai"
+    },
+    "language_bridge": {
+      "path": "projects\\education_ethics\\language_bridge"
+    },
+    "safe_speech": {
+      "path": "projects\\education_ethics\\safe_speech"
+    },
+    "scholar_swarm": {
+      "path": "projects\\education_ethics\\scholar_swarm"
+    },
+    "teacher_assistant": {
+      "path": "projects\\education_ethics\\teacher_assistant"
+    }
+  },
+  "finance_crypto": {
+    "arbitrage_scanner": {
+      "path": "projects\\finance_crypto\\arbitrage_scanner"
+    },
+    "commodities_fusion": {
+      "path": "projects\\finance_crypto\\commodities_fusion"
+    },
+    "cross_project_arbitrage": {
+      "path": "projects\\finance_crypto\\cross_project_arbitrage"
+    },
+    "defi_arbitrage": {
+      "path": "projects\\finance_crypto\\defi_arbitrage"
+    },
+    "fraud_swarm": {
+      "path": "projects\\finance_crypto\\fraud_swarm"
+    },
+    "kryptomoster": {
+      "path": "projects\\finance_crypto\\kryptomoster"
+    },
+    "license_verifier": {
+      "path": "projects\\finance_crypto\\license_verifier"
+    },
+    "macro_simulator": {
+      "path": "projects\\finance_crypto\\macro_simulator"
+    },
+    "market_mood": {
+      "path": "projects\\finance_crypto\\market_mood"
+    },
+    "onchain_forensics": {
+      "path": "projects\\finance_crypto\\onchain_forensics"
+    },
+    "risk_trader": {
+      "path": "projects\\finance_crypto\\risk_trader"
+    },
+    "tax_reporter": {
+      "path": "projects\\finance_crypto\\tax_reporter"
+    }
+  },
+  "notifications": {
+    "notifier": {
+      "path": "projects\\notifications\\notifier"
+    },
+    "telegram": {
+      "path": "projects\\notifications\\telegram"
+    }
+  },
+  "real_world": {
+    "auditchain": {
+      "path": "projects\\real_world\\auditchain"
+    },
+    "conflict_mediator": {
+      "path": "projects\\real_world\\conflict_mediator"
+    },
+    "crop_disease": {
+      "path": "projects\\real_world\\crop_disease"
+    },
+    "disability_access": {
+      "path": "projects\\real_world\\disability_access"
+    },
+    "energy_coop": {
+      "path": "projects\\real_world\\energy_coop"
+    },
+    "energy_trading": {
+      "path": "projects\\real_world\\energy_trading"
+    },
+    "fire_predictor": {
+      "path": "projects\\real_world\\fire_predictor"
+    },
+    "healthcare_cost": {
+      "path": "projects\\real_world\\healthcare_cost"
+    },
+    "legal_aid": {
+      "path": "projects\\real_world\\legal_aid"
+    },
+    "metaswarm_simulator": {
+      "path": "projects\\real_world\\metaswarm_simulator"
+    },
+    "micro_grid": {
+      "path": "projects\\real_world\\micro_grid"
+    },
+    "mood_mirror": {
+      "path": "projects\\real_world\\mood_mirror"
+    },
+    "nutrition": {
+      "path": "projects\\real_world\\nutrition"
+    },
+    "public_transport": {
+      "path": "projects\\real_world\\public_transport"
+    },
+    "regwatcher": {
+      "path": "projects\\real_world\\regwatcher"
+    },
+    "reputation_layer": {
+      "path": "projects\\real_world\\reputation_layer"
+    },
+    "skill_market": {
+      "path": "projects\\real_world\\skill_market"
+    },
+    "smart_irrigation": {
+      "path": "projects\\real_world\\smart_irrigation"
+    },
+    "smart_traffic": {
+      "path": "projects\\real_world\\smart_traffic"
+    },
+    "stem_education": {
+      "path": "projects\\real_world\\stem_education"
+    },
+    "swarmhub": {
+      "path": "projects\\real_world\\swarmhub"
+    },
+    "swarmos_kernel": {
+      "path": "projects\\real_world\\swarmos_kernel"
+    },
+    "therapy_coach": {
+      "path": "projects\\real_world\\therapy_coach"
+    },
+    "waste_sorting": {
+      "path": "projects\\real_world\\waste_sorting"
+    },
+    "wildlife_detector": {
+      "path": "projects\\real_world\\wildlife_detector"
+    }
+  },
+  "safety_security": {
+    "ai_forensics": {
+      "path": "projects\\safety_security\\ai_forensics"
+    },
+    "anti_phishing": {
+      "path": "projects\\safety_security\\anti_phishing"
+    },
+    "bug_bounty_hunter": {
+      "path": "projects\\safety_security\\bug_bounty_hunter"
+    },
+    "deepfake_detection": {
+      "path": "projects\\safety_security\\deepfake_detection"
+    },
+    "digital_shield": {
+      "path": "projects\\safety_security\\digital_shield"
+    },
+    "disinformation_filter": {
+      "path": "projects\\safety_security\\disinformation_filter"
+    },
+    "emergency_alert": {
+      "path": "projects\\safety_security\\emergency_alert"
+    },
+    "guardianless_guardian": {
+      "path": "projects\\safety_security\\guardianless_guardian"
+    },
+    "privacy_auditor": {
+      "path": "projects\\safety_security\\privacy_auditor"
+    },
+    "swarm_sentinel": {
+      "path": "projects\\safety_security\\swarm_sentinel"
+    },
+    "threat_intel": {
+      "path": "projects\\safety_security\\threat_intel"
+    }
+  },
+  "science_research": {
+    "agritech_predictor": {
+      "path": "projects\\science_research\\agritech_predictor"
+    },
+    "astronomical_miner": {
+      "path": "projects\\science_research\\astronomical_miner"
+    },
+    "biosignal_analyzer": {
+      "path": "projects\\science_research\\biosignal_analyzer"
+    },
+    "climate_response": {
+      "path": "projects\\science_research\\climate_response"
+    },
+    "epidemic_modeler": {
+      "path": "projects\\science_research\\epidemic_modeler"
+    },
+    "lab_automation": {
+      "path": "projects\\science_research\\lab_automation"
+    },
+    "materials_discovery": {
+      "path": "projects\\science_research\\materials_discovery"
+    },
+    "mercury_drive": {
+      "path": "projects\\science_research\\mercury_drive"
+    },
+    "ocean_guardian": {
+      "path": "projects\\science_research\\ocean_guardian"
+    },
+    "quantum_optimizer": {
+      "path": "projects\\science_research\\quantum_optimizer"
+    }
+  }
+}
