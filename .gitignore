@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+venv/
+.env
+logs/
+models/trained/*.pth
+models/trained/*.pkl
+*.db
+.DS_Store

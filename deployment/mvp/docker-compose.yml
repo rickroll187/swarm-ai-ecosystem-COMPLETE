@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  swarm-mvp:
+    build:
+      context: ../..
+      dockerfile: docker/Dockerfile.swarm
+    environment:
+      - PHASE=MVP
+      - LUMEN_CONSENT=false
+    volumes:
+      - ../../logs:/app/logs
+    mem_limit: 4g
+    
+  api-mvp:
+    build:
+      context: ../..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    mem_limit: 2g

@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - LUMEN_CONSENT=true
+      - DATABASE_URL=postgresql://swarm:swarmpass@db:5432/swarmdb
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+  
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=swarmdb
+      - POSTGRES_USER=swarm
+      - POSTGRES_PASSWORD=swarmpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

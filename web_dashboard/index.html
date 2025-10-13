@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SwarmAI Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #fff;
+        }
+        h1 {
+            color: #00ff88;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: rgba(0, 255, 136, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 255, 136, 0.1);
+        }
+        .card h2 {
+            color: #00ff88;
+            margin-top: 0;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(0, 255, 136, 0.2);
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌐 SwarmAI Ecosystem Dashboard</h1>
+    <p class="subtitle">Autonomous Intelligence Network Control Panel</p>
+    
+    <div class="card">
+        <h2>System Status</h2>
+        <p><span class="status">✅ All Systems Operational</span></p>
+        <p>50+ Use Cases | 20-Agent Swarm | Consent-First Architecture</p>
+    </div>
+    
+    <div class="grid">
+        <div class="card">
+            <h2>Active Agents</h2>
+            <p>20 agents ready</p>
+            <ul style="list-style: none; padding: 0;">
+                <li>• 8 Researchers</li>
+                <li>• 4 Compilers</li>
+                <li>• 4 Coders</li>
+                <li>• 2 Red Team</li>
+                <li>• 2 Monitors</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>Use Cases</h2>
+            <p>50+ templates across 9 categories</p>
+            <ul style="list-style: none; padding: 0;">
+                <li>🛡️ Cybersecurity</li>
+                <li>🏥 Health & Safety</li>
+                <li>🎓 Education</li>
+                <li>💰 Finance & DeFi</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>Recent Audits</h2>
+            <p>0 audits completed today</p>
+            <p style="color: #888;">Run your first audit to see results</p>
+        </div>
+    </div>
+</body>
+</html>
