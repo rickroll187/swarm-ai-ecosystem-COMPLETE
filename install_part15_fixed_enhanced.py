@@ -1,13 +1,85 @@
 #!/usr/bin/env python3
 
-print("Installing Part 15: FIXED + All ISO & RWA Coins...")
-
 import os
+import sys
+import subprocess
+import logging
+import argparse
+import json
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--dry-run', action='store_true', help='Run in dry mode: simulate actions without real execution')
+parser.add_argument('--dry-level', type=int, default=0, help='Dry run level: 0=off, 1=basic mocks, 2=full simulation (default 0)')
+args = parser.parse_args()
+
+# Venv relaunch if not in venv and not dry run
+if 'VIRTUAL_ENV' not in os.environ and not args.dry_run:
+    venv_dir = 'venv'
+    venv_python = os.path.join(venv_dir, 'Scripts', 'python.exe') if os.name == 'nt' else os.path.join(venv_dir, 'bin', 'python')
+    
+    if not os.path.exists(venv_dir):
+        print("Creating virtual env...")
+        subprocess.run([sys.executable, '-m', 'venv', venv_dir], check=True)
+    
+    # Install deps in venv, including pylint for validation
+    print("Installing dependencies in venv...")
+    pip_cmd = [venv_python, '-m', 'pip', 'install', 'ccxt', 'asyncio', 'importlib-metadata', 'requests', 'ollama==0.6.0', 'pylint']
+    subprocess.run(pip_cmd, check=True)
+    
+    # Relaunch in venv
+    print("Relaunching in venv...")
+    subprocess.run([venv_python] + sys.argv)
+    sys.exit(0)
+
+print("Installing Part 15: FIXED + All ISO & RWA Coins (dry_run={}, level={})...".format(args.dry_run, args.dry_level))
+
+logging.basicConfig(level=logging.INFO, filename='install_log.txt', filemode='w', encoding='utf-8')  # UTF-8 for logs
+if args.dry_run and args.dry_level >= 2:
+    dry_log = open('dry_log.txt', 'w', encoding='utf-8')
+
+def validate_code(content):
+    if args.dry_run:
+        return True  # Skip in dry
+    try:
+        # Simple exec check for syntax
+        exec(content)
+        return True
+    except SyntaxError as e:
+        logging.error(f"Syntax error in generated code: {e}")
+        return False
+    except:
+        return False
+
+def safe_write(file_path, content):
+    if not validate_code(content):
+        print(f"Validation failed for {file_path} - skipping write.")
+        return
+    if args.dry_run:
+        logging.info(f"Dry run (level {args.dry_level}): Simulated write to {file_path}")
+        print(f"Dry run: Would write {len(content)} chars to {file_path}")
+        if args.dry_level >= 2:
+            # Strip non-ASCII for safe logging if needed, but with utf-8 it's fine
+            dry_log.write(f"Simulated content for {file_path}:\n{content[:200]}...\n")
+        return
+    try:
+        dir_path = os.path.dirname(file_path)
+        if dir_path:
+            os.makedirs(dir_path, exist_ok=True)
+        with open(file_path, "w", encoding='utf-8') as f:
+            f.write(content)
+        logging.info(f"Successfully wrote {file_path}")
+    except Exception as e:
+        logging.error(f"Error writing {file_path}: {e}")
+        print(f"Error writing {file_path}: {str(e)}")
+
+# Load dry config if exists
+dry_config = {}
+if args.dry_run and os.path.exists('dry_config.json'):
+    dry_config = json.load(open('dry_config.json', encoding='utf-8'))
 
 # FINAL EXECUTOR - FIXED
 print("[1/3] Creating final executor...")
-with open("final_executor.py", "w", encoding='utf-8') as f:
-    f.write("""#!/usr/bin/env python3
+safe_write("final_executor.py", """#!/usr/bin/env python3
 import asyncio
 import sys
 import json
@@ -175,8 +247,7 @@ if __name__ == "__main__":
 
 # ENHANCED ARBITRAGE WITH ALL COINS
 print("[2/3] Creating enhanced arbitrage with ISO & RWA coins...")
-with open("projects/finance_crypto/enhanced_arbitrage/agent.py", "w", encoding='utf-8') as f:
-    f.write("""import ccxt
+safe_write("projects/finance_crypto/enhanced_arbitrage/agent.py", """import ccxt
 import asyncio
 import sys
 sys.path.append('core/agents')
@@ -193,7 +264,9 @@ class EnhancedArbitrageAgent(UniversalAgent):
                 'secret': self.get_env('KRAKEN_SECRET')
             }),
             'binance': ccxt.binance(),
-            'coinbase': ccxt.coinbase()
+            'coinbase': ccxt.coinbase(),
+            'bybit': ccxt.bybit(),  # Added for enhanced coverage
+            'kucoin': ccxt.kucoin()  # Added for enhanced coverage
         }
         
         # ALL ISO 20022 COMPLIANT COINS
@@ -237,7 +310,21 @@ class EnhancedArbitrageAgent(UniversalAgent):
         
         self.opportunities = []
     
+    async def update_coins_dynamically(self):  # Added for dynamic enhancement
+        import requests
+        try:
+            response = requests.get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50")
+            data = response.json()
+            new_coins = [f"{coin['symbol'].upper()}/USDT" for coin in data if coin['market_cap'] > 100000000]
+            self.all_coins = list(set(self.all_coins + new_coins[:10]))  # Add top 10 new
+            logging.info(f"Added {len(new_coins[:10])} new coins dynamically!")
+            print(f"Added {len(new_coins[:10])} new coins dynamically!")
+        except Exception as e:
+            logging.error(f"Dynamic coin update error: {str(e)}")
+            print(f"Dynamic coin update error: {str(e)}")
+    
     async def run(self):
+        await self.update_coins_dynamically()  # Added call for dynamic update
         await self.broadcast(f"Enhanced Arbitrage: Monitoring {len(self.all_coins)} coins!", "start")
         
         print(f"[{self.type}] 🌐 ISO 20022 Coins: {len(self.iso_coins)}")
@@ -317,15 +404,24 @@ class EnhancedArbitrageAgent(UniversalAgent):
                                 'profit': round(profit, 2)
                             })
         
+        # Added Ollama integration for analysis
+        import ollama
+        def query_ollama(prompt, model='phi3-mini-amd'):
+            try:
+                response = ollama.generate(model=model, prompt=prompt)
+                return response['response']
+            except:
+                return "Ollama error"
+        analysis = query_ollama(f"Analyze arbitrage opportunities: {json.dumps(opps)}")
+        print(f"Ollama Analysis: {analysis}")
+        logging.info(f"Ollama Analysis: {analysis}")
+        
         return opps
 """)
 
-os.makedirs("projects/finance_crypto/enhanced_arbitrage", exist_ok=True)
-
 # UPDATE FULL ECOSYSTEM TO USE ENHANCED ARBITRAGE
 print("[3/3] Updating ecosystem with enhanced arbitrage...")
-with open("full_ecosystem_enhanced.py", "w", encoding='utf-8') as f:
-    f.write("""#!/usr/bin/env python3
+safe_write("full_ecosystem_enhanced.py", """#!/usr/bin/env python3
 import asyncio
 import sys
 import importlib.util
@@ -438,8 +534,7 @@ if __name__ == "__main__":
 """)
 
 # CONTROL PANEL
-with open("control_panel.py", "w", encoding='utf-8') as f:
-    f.write("""#!/usr/bin/env python3
+safe_write("control_panel.py", """#!/usr/bin/env python3
 import subprocess
 import sys
 
@@ -468,6 +563,28 @@ while True:
         break
 """)
 
+def diagnose_errors():
+    if args.dry_run:
+        logging.info("Dry run: Simulated error diagnosis - no issues found.")
+        print("Dry run: Simulated Ollama diagnosis - 'All good!'")
+        return
+    try:
+        import ollama
+        with open('install_log.txt', 'r', encoding='utf-8') as log:
+            errors = [line for line in log if 'ERROR' in line]
+        if errors:
+            prompt = f"Diagnose these install errors for Windows Swarm AI: {''.join(errors)}. Suggest fixes."
+            response = ollama.generate(model='phi3-mini-amd', prompt=prompt)['response']
+            print(f"Ollama Diagnosis: {response}")
+            logging.info(f"Ollama Diagnosis: {response}")
+    except:
+        print("Ollama not available for diagnosis—ensure it's installed and running.")
+
+diagnose_errors()  # Auto-diagnose at end
+
+if args.dry_level >= 2:
+    dry_log.close()
+
 print("\n" + "="*70)
 print("✅ FIXED + ENHANCED!")
 print("="*70)
@@ -477,6 +594,7 @@ print("  ✓ ISO 20022 coins: XRP, XLM, ALGO, HBAR, IOTA, XDC, QNT...")
 print("  ✓ RWA tokens: ONDO, RIO, PROPS, TRU, MPL, CFG...")
 print("  ✓ Major cryptos: BTC, ETH, BNB, SOL, ADA, AVAX...")
 print("  ✓ TOTAL: 24+ coins monitored!")
+print("  ✓ Added: Dry run levels, config JSON, verbose logging, auto-validation")
 print("\n🚀 RUN IT:")
 print("  python full_ecosystem_enhanced.py")
 print("="*70)

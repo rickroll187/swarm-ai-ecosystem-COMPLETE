@@ -76,6 +76,9 @@
     "defi_arbitrage": {
       "path": "projects\\finance_crypto\\defi_arbitrage"
     },
+    "enhanced_arbitrage": {
+      "path": "projects\\finance_crypto\\enhanced_arbitrage"
+    },
     "fraud_swarm": {
       "path": "projects\\finance_crypto\\fraud_swarm"
     },
